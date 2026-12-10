@@ -1,0 +1,953 @@
+# MASTER DEVELOPMENT PROMPT
+## PlanetryLens – An AI-Powered Exoplanet Detection and Classification System
+### "Discovering Hidden Worlds Through Artificial Intelligence."
+
+Act as a senior full-stack developer, AI/ML engineer, NASA data integration specialist, UI/UX designer, and scientific software architect.
+
+Your task is to comprehensively enhance and complete my existing application, **PlanetryLens**, into a realistic, fully functional, scientifically responsible, AI-powered exoplanet investigation platform.
+
+This is an enhancement of an existing project, NOT a request to rebuild it from scratch.
+
+---
+
+# 1. CRITICAL INSTRUCTIONS – PRESERVE THE EXISTING APPLICATION
+
+Before making any modifications:
+
+1. Inspect the entire existing application, including frontend, backend, database, APIs, components, routes, existing screens, and configurations.
+2. Understand the current architecture and identify all implemented features.
+3. Preserve the existing UI, theme, typography, colors, layouts, navigation, responsive behavior, animations, and working functionality.
+4. Do not delete, replace, rename, or redesign existing screens or components.
+5. Do not remove existing microphone voice input or read-aloud functionality from Orbit Assistant.
+6. Do not introduce duplicate pages or duplicate functionality.
+7. Integrate new features into the existing application wherever appropriate.
+8. Reuse existing components, APIs, data structures, and services wherever possible.
+9. Do not replace working functionality with mockups or static demonstrations.
+10. Do not declare a feature completed unless it actually works.
+
+If a requested feature already exists, inspect it and improve it rather than creating another version.
+
+**Primary objective: Preserve everything that already works while making the entire application functional, interconnected, reliable, and scientifically meaningful.**
+
+---
+
+# 2. PROJECT IDENTITY
+
+Project Name: PlanetryLens
+
+Full Title: An AI-Powered Exoplanet Detection and Classification System
+
+Tagline: Discovering Hidden Worlds Through Artificial Intelligence.
+
+The application should help users explore astronomical datasets, investigate potential exoplanet signals, understand AI classifications, compare NASA mission data, interpret model decisions, and generate scientific investigation reports.
+
+This must be more than a conventional ML classification dashboard.
+
+Build it as an integrated scientific investigation platform.
+
+---
+
+# 3. PUBLIC LANDING PAGE
+
+Preserve the existing landing page design and improve its content without changing its established visual identity.
+
+Include:
+
+- A professional astronomy-themed hero section.
+- A realistic Saturn image featuring its recognizable rings as the hero background or visual.
+- A compelling introduction to PlanetryLens.
+- Project purpose and scientific objectives.
+- An explanation of AI-powered exoplanet detection.
+- An overview of the NASA datasets used.
+- Highlights of the platform's major capabilities.
+- Clear navigation to the application.
+
+## NASA Dataset Transparency Section
+
+Display the actual NASA datasets integrated into PlanetryLens.
+
+Include three dataset cards:
+
+1. Kepler Q1–Q17 DR24 TCE Dataset.
+2. Kepler DR25 TCE / Robovetter-related Dataset.
+3. TESS Objects of Interest (TOI) Catalog.
+
+Each card must contain:
+
+- Official dataset name.
+- NASA mission.
+- Brief description.
+- Actual source information.
+- Current integration status.
+- A clickable official NASA source hyperlink.
+
+Use these official links:
+
+Kepler TCE Documentation:
+https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_TCE_docs.html
+
+Kepler TCE Columns:
+https://exoplanetarchive.ipac.caltech.edu/docs/API_tce_columns.html
+
+TESS TOI Columns:
+https://exoplanetarchive.ipac.caltech.edu/docs/API_TOI_columns.html
+
+NASA Exoplanet Archive:
+https://exoplanetarchive.ipac.caltech.edu/
+
+MAST:
+https://mast.stsci.edu/
+
+Kepler Data Products Overview:
+https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_Data_Products_Overview.html
+
+When a user clicks a NASA dataset source link, open the corresponding official NASA website directly in a new browser tab.
+
+IMPORTANT:
+- Landing page navigation must remain separate from internal application navigation.
+- Do not make landing-page informational links accidentally navigate to internal dashboard pages.
+- The landing page must clearly distinguish official NASA sources from data processed or analyzed by PlanetryLens.
+
+---
+
+# 4. ORIGINAL INTERNAL APPLICATION SCREENS
+
+Preserve and fully integrate the following six original screens.
+
+## Screen 1: Home / Dashboard
+
+Create a functional overview containing:
+
+- Total available records by dataset.
+- Planet Candidate records where applicable.
+- False Positive records where applicable.
+- Other disposition categories.
+- Number of analyzed signals.
+- AI prediction summaries.
+- Dataset-wise statistics.
+- Recent investigations.
+- Model status.
+- Dataset integration status.
+
+All counts must come from actual integrated records.
+
+Do not use invented values, duplicated records, random statistics, or hardcoded success indicators.
+
+Clearly distinguish:
+- NASA source classifications.
+- PlanetryLens AI predictions.
+- Records awaiting investigation.
+- Records not evaluated by a validated model.
+
+## Screen 2: Dataset Explorer
+
+Build a functional dataset exploration interface.
+
+Include:
+
+- Dataset selection.
+- Search by target ID, signal ID, or available identifiers.
+- Filters.
+- Sorting.
+- Pagination.
+- Dataset-specific record counts.
+- Record-level details.
+- Original NASA disposition.
+- Relevant astronomical parameters.
+
+Support the three integrated datasets:
+
+1. Kepler DR24.
+2. Kepler DR25.
+3. TESS TOI Catalog.
+
+Use actual records obtained from official NASA sources.
+
+Do not:
+- Duplicate records to increase dataset size.
+- Invent missing records.
+- Mix classifications from different missions.
+- Assume identical classification schemes across missions.
+
+Respect native mission classifications.
+
+For Kepler, support relevant PC, AFP, and NTP classifications where the corresponding source provides them.
+
+For TESS, preserve native dispositions such as PC, CP, FP, FA, KP, and APC when present in the source.
+
+If classification information is stored separately from raw TCE data, perform the correct identifier-based join.
+
+## Screen 3: Light Curve Analyzer
+
+Create a genuinely functional astronomical light curve visualization and analysis interface.
+
+Include:
+
+- Dataset selector.
+- Target/signal selector.
+- Actual record metadata.
+- Time-series visualization.
+- Flux versus time graph.
+- Transit-related visualization where supported.
+- Relevant signal parameters.
+- Loading and error states.
+
+When the user switches datasets:
+- Load the selected dataset's actual records.
+- Update the available signals.
+- Update the selected record's metadata.
+- Load its corresponding light curve.
+- Update the visualization accordingly.
+
+Use actual Kepler/TESS light curve products from appropriate NASA sources, including MAST where available.
+
+Do not display the same light curve for every record.
+
+If the actual light curve is unavailable, clearly show an unavailable-data state instead of generating a fake scientific graph.
+
+Preserve the original project's intended preprocessing pipeline where applicable:
+
+- Clean the light curve.
+- Mask transit regions before flattening.
+- Fold the light curve using the transit period.
+- Create global view with 2,001 bins.
+- Create local view with 201 bins around the transit.
+- Normalize the data.
+
+## Screen 4: Exoplanet Prediction
+
+Build the working AI prediction interface.
+
+Allow users to:
+
+- Select an available record.
+- View its astronomical parameters.
+- Run a prediction.
+- View the predicted class.
+- View confidence/probability where calibrated and supported.
+- Understand the prediction.
+- Save the investigation.
+- Open the corresponding Planetary Case File.
+
+Use the original project's intended models:
+
+1. Gradient Boosting baseline using period, duration, and depth.
+2. Two-branch 1D CNN using global and local light curve views.
+
+Maintain proper preprocessing consistency between training and inference.
+
+Prevent data leakage by using group-aware train/test splitting based on kepid for Kepler records.
+
+Display:
+- AI prediction.
+- Original NASA classification separately.
+- Model used.
+- Dataset used.
+- Model validation status.
+- Confidence or calibrated probability, if available.
+
+IMPORTANT SCIENTIFIC RULE:
+
+An AI-generated Planet Candidate prediction is not a confirmed exoplanet discovery.
+
+Display an appropriate explanation that follow-up scientific validation is required.
+
+## Screen 5: Model Performance
+
+Create a fully functional model evaluation and comparison interface.
+
+Include:
+
+- Gradient Boosting evaluation.
+- Two-branch CNN evaluation.
+- Accuracy.
+- Precision.
+- Recall.
+- F1-score.
+- ROC-AUC.
+- Confusion matrix.
+- ROC curve.
+- Class-wise performance.
+- Model comparison.
+- Evaluation history.
+
+Include a functional "Run Evaluation" button.
+
+The button must execute actual evaluation logic using available validated datasets and models.
+
+Use group-aware splitting to prevent target-level data leakage.
+
+Do not invent performance metrics.
+
+If a dataset has not been evaluated, display:
+
+"Not Evaluated"
+
+If a model is not validated for a dataset, display:
+
+"Model Not Validated for This Dataset"
+
+Do not apply the DR24 model to DR25 or TESS and present its results as validated performance without independent evaluation.
+
+Include understandable explanations of precision, recall, false positives, false negatives, and ROC-AUC.
+
+## Screen 6: About / Project Information
+
+Include:
+
+- Project overview.
+- Problem statement.
+- Objectives.
+- Scientific background.
+- NASA data sources.
+- ML methodology.
+- Preprocessing methodology.
+- Model architecture.
+- Technology stack.
+- Limitations.
+- Future scope.
+- Scientific disclaimer.
+
+Technology stack should reflect the actual implementation, including Python, Pandas, NumPy, Lightkurve, PyTorch, scikit-learn, Matplotlib, Streamlit, and the existing frontend/backend stack where applicable.
+
+---
+
+# 5. MULTI-DATASET NASA INTEGRATION
+
+This is a critical requirement.
+
+All three NASA datasets must be meaningfully integrated into the application.
+
+## Dataset A: Kepler DR24
+
+Use the original project dataset:
+
+NASA Kepler Q1–Q17 DR24 TCE table.
+
+Original project guide records:
+- 15,737 total records.
+- 3,600 PC.
+- 9,596 AFP.
+- 2,541 NTP.
+
+Treat these as reference figures from the original project documentation, not guaranteed current live counts. Verify the actual integrated data before displaying current statistics.
+
+## Dataset B: Kepler DR25
+
+Integrate actual DR25 TCE and associated disposition information from appropriate NASA sources.
+
+Ensure:
+- Correct record matching.
+- Correct identifiers.
+- Original NASA classifications.
+- No artificial records.
+- No unverified matching.
+
+## Dataset C: TESS TOI Catalog
+
+Integrate actual TESS TOI records.
+
+Preserve the native TESS classification scheme.
+
+Do not force TESS classifications into Kepler's PC/AFP/NTP categories.
+
+## Data architecture
+
+Build a reliable data integration layer with:
+
+- Dataset-specific retrieval.
+- Data validation.
+- Duplicate detection.
+- Identifier-based matching.
+- Missing-value handling.
+- Source tracking.
+- Dataset-specific record counts.
+- Error handling.
+- Refresh capability where supported.
+
+Every record should retain its source dataset and relevant NASA identifiers.
+
+The UI must never imply that a dataset is fully integrated merely because its card says "Added."
+
+---
+
+# 6. UNIQUE FEATURE 1: PLANETARY CASE FILE
+
+Create an individual scientific investigation page for each selected astronomical signal.
+
+This must function as the central investigation record connecting the entire platform.
+
+Every case file should contain:
+
+- Target identifier.
+- Signal identifier.
+- Source mission.
+- Source dataset and release.
+- NASA source classification.
+- Relevant astronomical parameters.
+- Light curve visualization.
+- AI prediction.
+- Model used.
+- Prediction confidence, if available.
+- Explainability results, if available.
+- Evolution history, if verified.
+- Similar candidate signals, if available.
+- Cross-mission matches, if verified.
+- Investigation notes.
+- Investigation status.
+- Source references.
+
+Provide navigation from the case file to:
+- Light Curve Analyzer.
+- Exoplanet Prediction.
+- Explainable AI.
+- Evolution Tracker.
+- Cross-Mission Explorer.
+- Candidate Similarity Search.
+- Scientific Investigation Report.
+
+Do not create disconnected duplicate records for the same investigation.
+
+---
+
+# 7. UNIQUE FEATURE 2: DR24 VS DR25 EVOLUTION TRACKER
+
+Create a functional scientific comparison tool.
+
+Purpose: investigate how Kepler signals may change classification between DR24 and DR25.
+
+Include:
+
+- DR24 record selection.
+- Corresponding DR25 record selection.
+- Original classifications.
+- Relevant parameter comparison.
+- Classification transition.
+- Visual comparison.
+- Explanation of observed differences.
+- Source references.
+- Record-matching confidence or verification status.
+
+Examples of possible transitions should only be displayed when verified from actual matching records.
+
+Use reliable NASA identifiers and documented relationships.
+
+Do not match records solely using host star names or approximate parameter similarity.
+
+If a match cannot be verified, clearly show:
+
+"Verified DR24–DR25 match unavailable."
+
+The Evolution Tracker must be connected to the Planetary Case File.
+
+---
+
+# 8. UNIQUE FEATURE 3: EXPLAINABLE AI
+
+Create an Explainable AI module to explain why the model made a particular prediction.
+
+For Gradient Boosting:
+- Use SHAP or another appropriate feature-attribution method.
+- Display feature importance for the individual prediction.
+- Explain how each relevant feature influenced the result.
+
+For the two-branch CNN:
+- Use a scientifically appropriate method such as Integrated Gradients.
+- Visualize relevant regions of the light curve that contributed to the prediction.
+- Explain the visualization in understandable language.
+
+Include:
+- Prediction explanation.
+- Important input features.
+- Positive and negative contributions.
+- Model limitations.
+- Explanation reliability notes.
+
+Do not invent explanations or show generic feature importance as though it were a real individual prediction explanation.
+
+If the required model or explanation method is unavailable, display a clear unavailable status.
+
+---
+
+# 9. UNIQUE FEATURE 4: CROSS-MISSION EXPLORER
+
+Create an interactive module for exploring Kepler and TESS records together.
+
+Include:
+- Mission selection.
+- Dataset selection.
+- Search.
+- Astronomical parameter comparisons.
+- Record-level details.
+- Light curve comparison where available.
+- Similarity exploration.
+- Verified cross-identification.
+
+Allow users to compare relevant parameters such as:
+- Orbital period.
+- Transit depth.
+- Transit duration.
+- Host-star information where available.
+- Other compatible scientific parameters.
+
+IMPORTANT:
+
+Kepler TCE records and TESS TOI records are not automatically equivalent.
+
+Do not claim that two records represent the same planet or host star without verified cross-identification.
+
+If no verified match exists, present the records as a comparison of separate observations, not as a confirmed cross-mission match.
+
+Connect the Cross-Mission Explorer to the Planetary Case File.
+
+---
+
+# 10. UNIQUE FEATURE 5: CANDIDATE SIMILARITY SEARCH
+
+Create a scientific similarity search system.
+
+Allow users to select an existing signal or Planetary Case File and find similar records.
+
+Use meaningful scientific features, such as:
+- Orbital period.
+- Transit depth.
+- Transit duration.
+- Other compatible numerical parameters.
+- Processed light curve representations where supported.
+
+Use appropriate feature scaling and similarity algorithms.
+
+Display:
+- Similar records.
+- Similarity score.
+- Source mission.
+- Dataset.
+- Relevant parameters.
+- Original NASA classification.
+- AI prediction, if independently validated.
+- Link to each corresponding case file.
+
+Do not use record names, IDs, or random values as the similarity algorithm.
+
+Do not present similarity as proof that two signals are the same planet.
+
+If the required data or algorithm is unavailable, communicate that honestly.
+
+---
+
+# 11. UNIQUE FEATURE 6: SCIENTIFIC INVESTIGATION REPORT
+
+Create a functional scientific report generator.
+
+Allow users to generate a report for an individual Planetary Case File.
+
+Include:
+
+1. Report title.
+2. Investigation identifier.
+3. Target and signal information.
+4. Source NASA mission.
+5. Dataset and release.
+6. Original NASA classification.
+7. Astronomical parameters.
+8. Light curve visualization.
+9. AI prediction.
+10. Model information.
+11. Evaluation/validation status.
+12. Explainable AI findings, when available.
+13. Evolution Tracker findings, when available.
+14. Cross-Mission comparison, when available.
+15. Similarity search findings, when available.
+16. Investigation notes.
+17. Official source links.
+18. Limitations and scientific disclaimer.
+
+Provide:
+- Download PDF.
+- Export CSV for appropriate structured data.
+- Clear report generation/loading states.
+- Accurate source attribution.
+
+Reports must contain actual investigation results, not generic placeholder text.
+
+Clearly distinguish NASA's original classification from PlanetryLens AI predictions.
+
+---
+
+# 12. ORBIT ASSISTANT – INTEGRATED AI CHATBOT
+
+Preserve the existing Orbit Assistant UI, including:
+
+- Floating chatbot interface.
+- Existing chat window.
+- Microphone voice input.
+- Read-aloud playback.
+- Existing visual design.
+- Existing placement across internal screens.
+
+Do not rebuild or remove the existing chatbot interface.
+
+## Core functionality
+
+Make Orbit Assistant a working AI-powered astronomy assistant.
+
+It must answer questions about:
+
+- Exoplanets.
+- Kepler mission.
+- TESS mission.
+- DR24 and DR25.
+- NASA datasets.
+- Transit method.
+- Light curve interpretation.
+- Transit depth.
+- Orbital period.
+- False positives.
+- Planet candidates.
+- Gradient Boosting.
+- CNN.
+- Precision and recall.
+- Confusion matrices.
+- ROC-AUC.
+- Explainable AI.
+- Evolution Tracker.
+- Cross-Mission Explorer.
+- Candidate Similarity Search.
+- Scientific Investigation Reports.
+
+## Conversation functionality
+
+Implement:
+- Multiline text input.
+- Enter to send.
+- Shift + Enter for a new line.
+- Empty message prevention.
+- Duplicate submission prevention.
+- Loading indicator.
+- Proper error messages.
+- Focus restoration after responses.
+- Multi-turn conversation history.
+- Conversation context.
+- Clear conversation functionality, if already supported.
+- Correct scrolling behavior.
+
+Forward the full relevant conversation history along with the live workspace context.
+
+The context should work across all internal screens, including:
+- Dashboard.
+- Dataset Explorer.
+- Light Curve Analyzer.
+- Exoplanet Prediction.
+- Model Performance.
+- Planetary Case File.
+- Evolution Tracker.
+- Explainable AI.
+- Cross-Mission Explorer.
+- Candidate Similarity Search.
+- Scientific Investigation Reports.
+
+Orbit Assistant should understand the current screen and selected record when that context is available.
+
+Example:
+
+If the user is viewing a Planetary Case File and asks "Why was this classified as a candidate?", Orbit Assistant should use that specific record's available parameters, classification, and prediction context.
+
+Do not answer as though all users are asking generic astronomy questions.
+
+## API and backend requirements
+
+Implement the LLM connection through a secure backend.
+
+Preferred provider: Google Gemini, if an eligible API plan is available.
+
+Use:
+- Secure environment variables.
+- Server-side API requests.
+- Configurable model/provider settings where practical.
+- Request validation.
+- Timeout handling.
+- Rate-limit handling.
+- Network error handling.
+- API configuration error handling.
+
+Use the environment variable:
+
+GEMINI_API_KEY
+
+The key must be configured through the application's secure Settings > Secrets environment.
+
+Never:
+- Hardcode API keys.
+- Expose API keys in frontend JavaScript.
+- Commit API keys to GitHub.
+- Store secrets in public files.
+- Pretend an API request succeeded when it failed.
+
+IMPORTANT COST REQUIREMENT:
+
+Do not assume that a paid API subscription is mandatory.
+
+Check the provider's currently available free-tier access and account eligibility first.
+
+If Gemini free-tier access is unavailable, explain the restriction and allow an alternative supported LLM provider or a local development option where practical.
+
+Do not silently switch to a paid service.
+
+Do not use a fake chatbot that returns predefined answers while claiming to be an LLM.
+
+If no API key is configured, show a clear setup message rather than masking the failure.
+
+## Orbit Assistant verification
+
+Test these questions:
+
+1. What is an exoplanet?
+2. Explain the difference between Kepler DR24 and DR25.
+3. What does transit depth mean?
+4. Explain precision and recall.
+5. What is a false positive?
+6. Explain the selected record in my current case file.
+7. Why is the AI prediction not a confirmed planet discovery?
+
+Verify multi-turn conversations and screen context.
+
+---
+
+# 13. CLASSIFICATION SUCCESS ANIMATION
+
+Preserve the existing prediction result interface and add an appropriate success animation when a record receives a Planet Candidate AI prediction.
+
+When the prediction is Planet Candidate:
+
+- Trigger a celebratory confetti animation from the bottom of the screen.
+- Animate a planet rising into view.
+- Display the text:
+
+"A New World Detected!"
+
+- Use a polished, astronomy-themed animation.
+- Keep it smooth and responsive.
+- Avoid excessive visual effects.
+
+IMPORTANT SCIENTIFIC DISCLAIMER:
+
+The animation represents an AI-predicted Planet Candidate, not a confirmed astronomical discovery.
+
+Display an explanatory message:
+
+"This signal has been classified as a Planet Candidate by the AI model. Further scientific validation and follow-up observations are required."
+
+Do not trigger the animation for False Positive or other classifications.
+
+---
+
+# 14. APPLICATION-WIDE INTEGRATION
+
+All features must be interconnected.
+
+The intended workflow is:
+
+NASA Datasets
+→ Dataset Explorer
+→ Light Curve Analyzer
+→ Exoplanet Prediction
+→ Planetary Case File
+→ Explainable AI
+→ DR24 vs DR25 Evolution Tracker
+→ Cross-Mission Explorer
+→ Candidate Similarity Search
+→ Scientific Investigation Report
+
+Orbit Assistant must be accessible throughout this workflow.
+
+Every module should link to the relevant record and preserve its context.
+
+Avoid:
+- Isolated decorative pages.
+- Dead navigation links.
+- Repeated record creation.
+- Broken back buttons.
+- Inconsistent dataset selection.
+- Losing the selected signal when navigating between modules.
+
+Use a consistent shared record and investigation context wherever appropriate.
+
+---
+
+# 15. DESIGN AND RESPONSIVENESS
+
+Preserve the existing PlanetryLens design language.
+
+Maintain:
+- Existing astronomy-inspired theme.
+- Existing typography.
+- Existing color palette.
+- Existing spacing.
+- Existing card styles.
+- Existing navigation.
+- Existing transitions and animations.
+
+Ensure responsive functionality across:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+All new features must look like natural extensions of the existing application.
+
+Do not unnecessarily redesign the landing page or existing internal screens.
+
+---
+
+# 16. DATA QUALITY AND SCIENTIFIC INTEGRITY
+
+This application must be scientifically responsible.
+
+Follow these rules everywhere:
+
+1. Use real NASA records wherever actual data is required.
+2. Never fabricate NASA observations.
+3. Never invent dataset counts.
+4. Never duplicate records to inflate statistics.
+5. Never invent AI model metrics.
+6. Never present unvalidated model outputs as validated.
+7. Never confuse original NASA labels with AI predictions.
+8. Never claim an AI prediction is a confirmed exoplanet.
+9. Preserve mission-specific classification systems.
+10. Preserve NASA source identifiers.
+11. Track data provenance.
+12. Clearly report missing or unavailable data.
+13. Clearly identify unverified cross-mission matches.
+14. Display appropriate scientific limitations.
+
+If a feature cannot be completed due to unavailable data, API access, model files, or credentials, show an accurate status and explain the missing dependency.
+
+Do not substitute fake results.
+
+---
+
+# 17. BACKEND, SECURITY, AND RELIABILITY
+
+Inspect and preserve the existing backend architecture.
+
+Implement or improve:
+
+- Proper API endpoints.
+- Input validation.
+- Error handling.
+- Loading states.
+- Data retrieval.
+- Dataset processing.
+- Secure API key handling.
+- Backend logging.
+- Request timeouts.
+- Duplicate request prevention.
+- Consistent response formats.
+- Database persistence where already supported.
+- Environment configuration.
+
+Do not expose sensitive credentials.
+
+Do not break existing authentication or other existing backend functionality.
+
+Ensure the application works after a clean restart.
+
+---
+
+# 18. TESTING AND FINAL VERIFICATION
+
+Before declaring completion, test the entire application.
+
+## Landing page
+- Saturn hero visual loads.
+- NASA dataset cards display correct information.
+- Official NASA hyperlinks open the correct external sources.
+- Internal navigation remains separate.
+
+## Datasets
+- DR24 records load.
+- DR25 records load.
+- TESS TOI records load.
+- Actual dataset-specific counts are calculated.
+- Classification values remain mission-specific.
+- No artificial or duplicate records are introduced.
+
+## Light Curve Analyzer
+- Dataset selector works.
+- Signal selector works.
+- Actual light curves load when available.
+- Metadata updates when the selected signal changes.
+- Missing light curves display proper messages.
+
+## AI Prediction
+- Model inference works.
+- Correct preprocessing is applied.
+- Predictions display correctly.
+- Original NASA labels remain separate.
+- Candidate animation triggers only for the relevant result.
+
+## Model Performance
+- Evaluation button works.
+- Metrics come from actual evaluation.
+- Confusion matrix and ROC curve render correctly.
+- Unvalidated datasets are clearly identified.
+
+## Advanced features
+- Planetary Case File opens.
+- Evolution Tracker uses verified matching.
+- Explainable AI displays genuine explanations.
+- Cross-Mission Explorer distinguishes comparisons from verified matches.
+- Candidate Similarity Search uses actual scientific features.
+- Scientific Investigation Report generates real reports.
+
+## Orbit Assistant
+- Text input works.
+- Enter sends.
+- Shift + Enter creates a new line.
+- Empty submissions are blocked.
+- Duplicate submissions are blocked.
+- Conversation history is preserved.
+- Workspace context is forwarded.
+- Microphone input works.
+- Read-aloud works.
+- API errors are reported accurately.
+- Free-tier or alternative provider setup is documented without assuming paid access.
+
+## General
+- No broken routes.
+- No blank screens.
+- No console errors that break functionality.
+- No dead buttons.
+- No placeholder charts pretending to show real data.
+- No regressions in existing functionality.
+- Responsive layout works.
+
+---
+
+# 19. FINAL DELIVERY REQUIREMENTS
+
+After implementation:
+
+1. Provide a summary of what was preserved.
+2. List all completed features.
+3. List any partially completed features.
+4. Identify missing API keys, datasets, model files, or credentials.
+5. Explain how to configure required environment variables.
+6. Explain how to run the application locally.
+7. Provide any required installation or restart commands.
+8. Report the testing results.
+9. Clearly identify any features that could not be verified.
+
+Do not report success for untested functionality.
+
+Do not replace the current project with a new starter application.
+
+Do not stop after creating the UI.
+
+**FINAL OBJECTIVE:**
+
+Transform the existing PlanetryLens application into a complete, interconnected, reliable, AI-powered multi-mission exoplanet investigation platform that combines real NASA data, machine learning, explainable predictions, scientific record tracking, cross-mission exploration, similarity search, and reproducible investigation reports.
+
+Preserve the existing application and enhance it systematically.
+
+Every feature must be functional, data-driven, scientifically responsible, and connected to the overall PlanetryLens investigation workflow.

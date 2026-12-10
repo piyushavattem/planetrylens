@@ -1,0 +1,14 @@
+[
+  {
+    "caseId": "PL-DR24-11446443-1",
+    "uid": "dr24:11446443:1",
+    "dataset": "dr24",
+    "signalId": "KIC 11446443 TCE-1",
+    "targetId": "11446443",
+    "status": "Open Investigation",
+    "notes": "Verified transit dip in MAST DV light curve.",
+    "latestPrediction": null,
+    "createdAt": "2026-12-10T08:05:18.633Z",
+    "updatedAt": "2026-12-10T08:05:18.633Z"
+  }
+]

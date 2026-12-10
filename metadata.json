@@ -1,0 +1,6 @@
+{
+  "name": "PlanetryLens",
+  "description": "An AI-Powered Exoplanet Detection and Classification System — Discovering Hidden Worlds Through Artificial Intelligence.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
